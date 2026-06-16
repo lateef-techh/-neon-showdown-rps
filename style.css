@@ -1,0 +1,735 @@
+/* Base styling & variables */
+:root {
+    --bg-dark: #0b0f19;
+    --card-bg: rgba(17, 25, 40, 0.75);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    /* Neon accents */
+    --color-rock: #ff4757;
+    --color-paper: #00d2d3;
+    --color-scissors: #ffa502;
+    --color-win: #2ed573;
+    --color-lose: #ff4757;
+    --color-tie: #ffa502;
+    
+    /* Neon glows */
+    --glow-rock: 0 0 20px rgba(255, 71, 87, 0.35);
+    --glow-paper: 0 0 20px rgba(0, 210, 211, 0.35);
+    --glow-scissors: 0 0 20px rgba(255, 165, 2, 0.35);
+    
+    /* Interactive variables */
+    --title-gradient: linear-gradient(135deg, #ffffff 30%, var(--text-secondary) 100%);
+    --glow-opacity: 0.15;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    --score-board-bg: rgba(255, 255, 255, 0.02);
+    --score-board-border: rgba(255, 255, 255, 0.05);
+    
+    --preview-bg: rgba(255, 255, 255, 0.03);
+    --preview-dashed-border: rgba(255, 255, 255, 0.1);
+    
+    --btn-bg: rgba(255, 255, 255, 0.03);
+    --btn-border: rgba(255, 255, 255, 0.08);
+    --btn-hover-bg: rgba(255, 255, 255, 0.05);
+    
+    --switch-bg: rgba(255, 255, 255, 0.1);
+    --switch-border: rgba(255, 255, 255, 0.05);
+    
+    --history-item-bg: rgba(255, 255, 255, 0.015);
+    --history-item-border: rgba(255, 255, 255, 0.03);
+    
+    --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body.light-theme {
+    --bg-dark: #f1f5f9;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    
+    /* Neon accents adjusted for readability on light BG */
+    --color-rock: #e11d48;
+    --color-paper: #0891b2;
+    --color-scissors: #ea580c;
+    --color-win: #16a34a;
+    --color-lose: #e11d48;
+    --color-tie: #ea580c;
+    
+    /* Neon glows softened for light background */
+    --glow-rock: 0 4px 20px rgba(225, 29, 72, 0.2);
+    --glow-paper: 0 4px 20px rgba(8, 145, 178, 0.2);
+    --glow-scissors: 0 4px 20px rgba(234, 88, 12, 0.2);
+    
+    /* Interactive variables */
+    --title-gradient: linear-gradient(135deg, #0f172a 30%, var(--text-secondary) 100%);
+    --glow-opacity: 0.06;
+    --card-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.08);
+    
+    --score-board-bg: rgba(15, 23, 42, 0.03);
+    --score-board-border: rgba(15, 23, 42, 0.06);
+    
+    --preview-bg: rgba(15, 23, 42, 0.02);
+    --preview-dashed-border: rgba(15, 23, 42, 0.12);
+    
+    --btn-bg: rgba(15, 23, 42, 0.02);
+    --btn-border: rgba(15, 23, 42, 0.08);
+    --btn-hover-bg: rgba(15, 23, 42, 0.05);
+    
+    --switch-bg: rgba(15, 23, 42, 0.08);
+    --switch-border: rgba(15, 23, 42, 0.05);
+    
+    --history-item-bg: rgba(15, 23, 42, 0.015);
+    --history-item-border: rgba(15, 23, 42, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 1.5rem;
+    position: relative;
+}
+
+/* Background animated glow shapes */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: var(--glow-opacity);
+    pointer-events: none;
+}
+
+body::before {
+    background: radial-gradient(circle, var(--color-rock), transparent);
+    top: 10%;
+    left: 10%;
+    animation: floatGlow1 12s infinite alternate ease-in-out;
+}
+
+body::after {
+    background: radial-gradient(circle, var(--color-paper), transparent);
+    bottom: 10%;
+    right: 10%;
+    animation: floatGlow2 12s infinite alternate ease-in-out;
+}
+
+@keyframes floatGlow1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 30px) scale(1.2); }
+}
+
+@keyframes floatGlow2 {
+    0% { transform: translate(0, 0) scale(1.2); }
+    100% { transform: translate(-50px, -30px) scale(1); }
+}
+
+/* Main Container */
+.game-container {
+    width: 100%;
+    max-width: 680px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 2rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Header & Title */
+header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: var(--title-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* Score Board */
+.score-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    background: var(--score-board-bg);
+    border: 1px solid var(--score-board-border);
+    border-radius: 16px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.score-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.score-value {
+    font-size: 2rem;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+#player-score-val { color: var(--color-paper); }
+#cpu-score-val { color: var(--color-rock); }
+#tie-score-val { color: var(--text-primary); }
+
+.score-bump {
+    transform: scale(1.25);
+    filter: brightness(1.3);
+}
+
+/* Arena / Battleground */
+.battle-arena {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    position: relative;
+}
+
+.arena-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.arena-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.hand-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--preview-bg);
+    border: 2px dashed var(--preview-dashed-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.hand-preview svg {
+    width: 50px;
+    height: 50px;
+    transition: transform 0.3s ease;
+}
+
+/* Glow States */
+.hand-preview.rock-glow {
+    border-color: var(--color-rock);
+    box-shadow: var(--glow-rock);
+    background: color-mix(in srgb, var(--color-rock) 8%, transparent);
+    color: var(--color-rock);
+}
+
+.hand-preview.paper-glow {
+    border-color: var(--color-paper);
+    box-shadow: var(--glow-paper);
+    background: color-mix(in srgb, var(--color-paper) 8%, transparent);
+    color: var(--color-paper);
+}
+
+.hand-preview.scissors-glow {
+    border-color: var(--color-scissors);
+    box-shadow: var(--glow-scissors);
+    background: color-mix(in srgb, var(--color-scissors) 8%, transparent);
+    color: var(--color-scissors);
+}
+
+.vs-divider {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    letter-spacing: 2px;
+}
+
+/* Shaking animations for battle */
+.shake-player {
+    animation: shakePlayerHand 0.5s ease-in-out infinite;
+}
+
+.shake-cpu {
+    animation: shakeCpuHand 0.5s ease-in-out infinite;
+}
+
+@keyframes shakePlayerHand {
+    0%, 100% { transform: translateY(0) rotate(10deg); }
+    50% { transform: translateY(-15px) rotate(-5deg); }
+}
+
+@keyframes shakeCpuHand {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Result announcement display */
+.result-display {
+    text-align: center;
+    min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+
+.result-text {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.result-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.result-text.win { color: var(--color-win); text-shadow: 0 0 15px rgba(46, 213, 115, 0.3); }
+.result-text.lose { color: var(--color-lose); text-shadow: 0 0 15px rgba(255, 71, 87, 0.3); }
+.result-text.tie { color: var(--color-tie); text-shadow: 0 0 15px rgba(255, 165, 2, 0.3); }
+
+/* Weapon Chooser Controls */
+.weapons-selector {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.weapon-btn {
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    border-radius: 20px;
+    padding: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-secondary);
+    width: 110px;
+    position: relative;
+    overflow: hidden;
+}
+
+.weapon-btn svg {
+    width: 36px;
+    height: 36px;
+    transition: all 0.3s ease;
+}
+
+.weapon-btn span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Specific Weapon Styles on Hover & Active */
+.weapon-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+/* Rock styles */
+.weapon-btn.rock:hover {
+    color: var(--color-rock);
+    border-color: color-mix(in srgb, var(--color-rock) 30%, transparent);
+    box-shadow: var(--glow-rock);
+    background: color-mix(in srgb, var(--color-rock) 6%, transparent);
+}
+.weapon-btn.rock::after { background: var(--color-rock); transform: scaleX(0); transition: transform 0.3s ease; }
+.weapon-btn.rock:hover::after { transform: scaleX(1); }
+
+/* Paper styles */
+.weapon-btn.paper:hover {
+    color: var(--color-paper);
+    border-color: color-mix(in srgb, var(--color-paper) 30%, transparent);
+    box-shadow: var(--glow-paper);
+    background: color-mix(in srgb, var(--color-paper) 6%, transparent);
+}
+.weapon-btn.paper::after { background: var(--color-paper); transform: scaleX(0); transition: transform 0.3s ease; }
+.weapon-btn.paper:hover::after { transform: scaleX(1); }
+
+/* Scissors styles */
+.weapon-btn.scissors:hover {
+    color: var(--color-scissors);
+    border-color: color-mix(in srgb, var(--color-scissors) 30%, transparent);
+    box-shadow: var(--glow-scissors);
+    background: color-mix(in srgb, var(--color-scissors) 6%, transparent);
+}
+.weapon-btn.scissors::after { background: var(--color-scissors); transform: scaleX(0); transition: transform 0.3s ease; }
+.weapon-btn.scissors:hover::after { transform: scaleX(1); }
+
+.weapon-btn:active {
+    transform: scale(0.95);
+}
+
+.weapon-btn.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Bottom Controls */
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+    gap: 1rem;
+}
+
+.btn-secondary {
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    color: var(--text-secondary);
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--btn-hover-bg);
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+.btn-secondary svg {
+    width: 16px;
+    height: 16px;
+}
+
+.switch-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sound-toggle-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+/* Custom Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--switch-bg);
+    transition: .3s;
+    border-radius: 24px;
+    border: 1px solid var(--switch-border);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--text-secondary);
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: color-mix(in srgb, var(--color-paper) 20%, transparent);
+    border-color: var(--color-paper);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+    background-color: var(--color-paper);
+    box-shadow: var(--glow-paper);
+}
+
+/* History Logs */
+.history-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.history-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+/* Custom Scrollbar for history */
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--btn-border);
+    border-radius: 10px;
+}
+
+.history-item {
+    background: var(--history-item-bg);
+    border: 1px solid var(--history-item-border);
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    animation: slideInDown 0.3s ease;
+}
+
+.history-item .round-badge {
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.history-item .round-choices {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.history-item .choice-mini {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.history-item .choice-mini.rock { color: var(--color-rock); }
+.history-item .choice-mini.paper { color: var(--color-paper); }
+.history-item .choice-mini.scissors { color: var(--color-scissors); }
+
+.history-item .outcome-badge {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+}
+
+.history-item .outcome-badge.win {
+    color: var(--color-win);
+    background: color-mix(in srgb, var(--color-win) 10%, transparent);
+}
+
+.history-item .outcome-badge.lose {
+    color: var(--color-lose);
+    background: color-mix(in srgb, var(--color-lose) 10%, transparent);
+}
+
+.history-item .outcome-badge.tie {
+    color: var(--color-tie);
+    background: color-mix(in srgb, var(--color-tie) 10%, transparent);
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-border);
+    color: var(--text-primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--card-shadow);
+    z-index: 100;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--btn-hover-bg);
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+    transform: scale(1.08) rotate(15deg);
+}
+
+.theme-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.5s ease;
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+/* Responsive queries */
+@media (max-width: 500px) {
+    .theme-toggle-btn {
+        top: 15px;
+        right: 15px;
+        width: 38px;
+        height: 38px;
+    }
+    
+    .theme-toggle-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .game-container {
+        padding: 1.25rem;
+        gap: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .battle-arena {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .vs-divider {
+        display: none;
+    }
+    
+    .hand-preview {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .weapons-selector {
+        gap: 0.75rem;
+    }
+    
+    .weapon-btn {
+        padding: 1rem;
+        width: 90px;
+    }
+    
+    .weapon-btn svg {
+        width: 28px;
+        height: 28px;
+    }
+}
