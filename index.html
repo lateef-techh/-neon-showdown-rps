@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Theme"></button>
 
@@ -44,9 +46,9 @@
                     <!-- SVG gets dynamically injected -->
                 </div>
             </div>
-            
+
             <div class="vs-divider">VS</div>
-            
+
             <div class="arena-side">
                 <span class="arena-label">CPU</span>
                 <div class="hand-preview" id="cpu-preview">
@@ -63,7 +65,8 @@
         <!-- Weapon Selection Cards -->
         <section class="weapons-selector">
             <button class="weapon-btn rock" data-weapon="rock" aria-label="Choose Rock">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
                     <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" />
                     <path d="M12 2v20" opacity="0.3" />
                     <path d="M12 12l8-5" opacity="0.3" />
@@ -74,7 +77,8 @@
             </button>
 
             <button class="weapon-btn paper" data-weapon="paper" aria-label="Choose Paper">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
                     <line x1="16" y1="13" x2="8" y2="13" />
@@ -84,7 +88,8 @@
             </button>
 
             <button class="weapon-btn scissors" data-weapon="scissors" aria-label="Choose Scissors">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
                     <circle cx="6" cy="6" r="3" />
                     <circle cx="6" cy="18" r="3" />
                     <line x1="9.8" y1="8.5" x2="20" y2="17" />
@@ -105,7 +110,8 @@
         <!-- Bottom Controls -->
         <section class="game-controls">
             <button class="btn-secondary" id="reset-btn" aria-label="Reset Match Score">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
                     <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
                 </svg>
                 <span>Reset Game</span>
@@ -123,4 +129,5 @@
 
     <script src="game.js"></script>
 </body>
+
 </html>
